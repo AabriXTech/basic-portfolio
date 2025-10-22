@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding for proper text display -->
+    <meta charset="UTF-8">
+    <!-- Responsive viewport settings for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio - Interactive</title>
+    <style>
+        /* Remove default browser margins and padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Include padding/border in element size */
+        }
+
+        /* Main body styling */
+        body {
+            font-family: 'Courier New', monospace; /* Code-like font */
+            background: #1e1e1e; /* Dark background like code editor */
+            color: #d4d4d4; /* Light gray text */
+        }
+
+        /* Navigation bar styling */
+        .navbar {
+            background: #252526; /* Slightly lighter than body */
+            padding: 1rem 2rem;
+            position: sticky; /* Stick to top when scrolling */
+            top: 0;
+            z-index: 100; /* Stay above other content */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Shadow for depth */
+        }
+
+        /* Navigation list styling */
+        .navbar ul {
+            list-style: none; /* Remove bullet points */
+            display: flex; /* Horizontal layout */
+            gap: 2rem; /* Space between items */
+            justify-content: center; /* Center items */
+        }
+
+        /* Navigation link styling */
+        .navbar a {
+            color: #569cd6; /* Blue color like code keywords */
+            text-decoration: none; /* Remove underline */
+            font-weight: bold;
+            transition: color 0.3s; /* Smooth color change */
+        }
+
+        /* Navigation link hover effect */
+        .navbar a:hover {
+            color: #4ec9b0; /* Teal color on hover */
+        }
+
+        /* Container for content sections */
+        .container {
+            max-width: 1200px; /* Maximum width */
+            margin: 0 auto; /* Center horizontally */
+            padding: 3rem 2rem;
+        }
+
+        /* Section heading styling */
+        h1, h2 {
+            color: #4ec9b0; /* Teal color */
+            margin-bottom: 2rem;
+        }
+
+        /* Main heading size */
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+        }
+
+        /* Typing animation container */
+        .typing-text {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ce9178; /* String color in code */
+            min-height: 50px; /* Reserve space for text */
+        }
+
+        /* Blinking cursor effect */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.5rem;
+            background: #4ec9b0;
+            margin-left: 5px;
+            animation: blink 0.7s infinite; /* Blink animation */
+        }
+
+        /* Cursor blink animation */
+        @keyframes blink {
+            0%, 50% { opacity: 1; } /* Visible */
+            51%, 100% { opacity: 0; } /* Invisible */
+        }
+
+        /* Project grid layout */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns */
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Project card styling */
+        .project {
+            background: #252526; /* Dark background */
+            padding: 1.5rem;
+            border-radius: 8px; /* Rounded corners */
+            border-left: 4px solid #4ec9b0; /* Accent border */
+            transition: transform 0.3s, box-shadow 0.3s; /* Smooth transitions */
+            cursor: pointer; /* Show pointer on hover */
+        }
+
+        /* Project card hover effect */
+        .project:hover {
+            transform: translateY(-5px); /* Lift up */
+            box-shadow: 0 5px 20px rgba(78, 201, 176, 0.3); /* Glow effect */
+        }
+
+        /* Project title styling */
+        .project h3 {
+            color: #569cd6; /* Blue color */
+            margin-bottom: 0.5rem;
+        }
+
+        /* Project description styling */
+        .project p {
+            color: #858585; /* Gray color */
+            line-height: 1.6;
+        }
+
+        /* Technology tags container */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap; /* Wrap to next line if needed */
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Individual technology tag */
+        .tag {
+            background: #3e3e42; /* Dark gray background */
+            color: #4ec9b0; /* Teal text */
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px; /* Rounded pill shape */
+            font-size: 0.85rem;
+        }
+
+        /* Contact form styling */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: #252526;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        /* Form group container */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form label styling */
+        .form-group label {
+            display: block;
+            color: #4ec9b0;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Form input and textarea styling */
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: #1e1e1e; /* Dark background */
+            border: 1px solid #3e3e42; /* Subtle border */
+            border-radius: 4px;
+            color: #d4d4d4; /* Light text */
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Input focus effect */
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none; /* Remove default outline */
+            border-color: #4ec9b0; /* Teal border on focus */
+        }
+
+        /* Submit button styling */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #4ec9b0; /* Teal background */
+            color: #1e1e1e; /* Dark text */
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s; /* Smooth color change */
+        }
+
+        /* Submit button hover effect */
+        .submit-btn:hover {
+            background: #3da88a; /* Darker teal */
+        }
+
+        /* Success message styling */
+        .success-message {
+            background: #1e3a1e; /* Dark green background */
+            color: #4ec9b0; /* Teal text */
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            display: none; /* Hidden by default */
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home section -->
+    <div class="container" id="home">
+        <h1>// Developer Portfolio</h1>
+        <!-- Typing animation will appear here -->
+        <div class="typing-text" id="typingText"></div>
+    </div>
+
+    <!-- Projects section -->
+    <div class="container" id="projects">
+        <h2>// My Projects</h2>
+        <!-- Projects will be generated by JavaScript -->
+        <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+
+    <!-- Contact section -->
+    <div class="container" id="contact">
+        <h2>// Get In Touch</h2>
+        <form class="contact-form" id="contactForm">
+            <!-- Name input field -->
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+            </div>
+            <!-- Email input field -->
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+            </div>
+            <!-- Message textarea field -->
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" rows="5" required></textarea>
+            </div>
+            <!-- Submit button -->
+            <button type="submit" class="submit-btn">Send Message</button>
+            <!-- Success message (hidden initially) -->
+            <div class="success-message" id="successMessage">
+                Message sent successfully! ✓
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ============================================
+        // TYPING ANIMATION
+        // ============================================
+        
+        // Array of texts to type out
+        const texts = [
+            'Full Stack Developer',
+            'Problem Solver',
+            'Code Enthusiast',
+            'Tech Innovator'
+        ];
+        
+        // Get the typing text element from DOM
+        const typingElement = document.getElementById('typingText');
+        
+        // Index to track current text being typed
+        let textIndex = 0;
+        
+        // Index to track current character being typed
+        let charIndex = 0;
+        
+        // Boolean to track if we're deleting or typing
+        let isDeleting = false;
+        
+        // Speed of typing in milliseconds
+        let typingSpeed = 100;
+
+        // Function to handle typing animation
+        function type() {
+            // Get the current text from array
+            const currentText = texts[textIndex];
+            
+            // If we're deleting characters
+            if (isDeleting) {
+                // Remove one character from the end
+                typingElement.innerHTML = currentText.substring(0, charIndex - 1) + '<span class="cursor"></span>';
+                // Decrease character index
+                charIndex--;
+            } else {
+                // Add one character
+                typingElement.innerHTML = currentText.substring(0, charIndex + 1) + '<span class="cursor"></span>';
+                // Increase character index
+                charIndex++;
+            }
+            
+            // If we've typed the full text
+            if (!isDeleting && charIndex === currentText.length) {
+                // Pause before starting to delete
+                typingSpeed = 2000;
+                // Start deleting
+                isDeleting = true;
+            } 
+            // If we've deleted all characters
+            else if (isDeleting && charIndex === 0) {
+                // Stop deleting
+                isDeleting = false;
+                // Move to next text in array
+                textIndex = (textIndex + 1) % texts.length; // Loop back to start
+                // Short pause before typing next text
+                typingSpeed = 500;
+            } 
+            // Normal typing/deleting speed
+            else {
+                typingSpeed = isDeleting ? 50 : 100; // Deleting is faster
+            }
+            
+            // Call this function again after the delay
+            setTimeout(type, typingSpeed);
+        }
+
+        // Start the typing animation when page loads
+        type();
+
+        // ============================================
+        // PROJECTS DATA
+        // ============================================
+        
+        // Array of project objects
+        const projects = [
+            {
+                title: 'Task Management App',
+                description: 'A full-stack task manager with drag-and-drop functionality and real-time updates.',
+                technologies: ['React', 'Node.js', 'MongoDB']
+            },
+            {
+                title: 'Weather Dashboard',
+                description: 'Real-time weather application with interactive maps and forecasts.',
+                technologies: ['JavaScript', 'API', 'CSS']
+            },
+            {
+                title: 'E-commerce Platform',
+                description: 'Complete online store with payment integration and admin panel.',
+                technologies: ['Vue.js', 'Express', 'PostgreSQL']
+            },
+            {
+                title: 'Social Media Clone',
+                description: 'Twitter-like application with posts, likes, and real-time chat.',
+                technologies: ['React', 'Firebase', 'WebSocket']
+            },
+            {
+                title: 'Portfolio Generator',
+                description: 'Tool to create customizable portfolio websites with templates.',
+                technologies: ['JavaScript', 'HTML', 'CSS']
+            },
+            {
+                title: 'Blog CMS',
+                description: 'Content management system with markdown support and SEO optimization.',
+                technologies: ['Next.js', 'GraphQL', 'Prisma']
+            }
+        ];
+
+        // ============================================
+        // GENERATE PROJECTS
+        // ============================================
+        
+        // Get the projects grid container
+        const projectsGrid = document.getElementById('projectsGrid');
+        
+        // Loop through each project
+        projects.forEach((project, index) => {
+            // Create a div element for the project card
+            const projectDiv = document.createElement('div');
+            
+            // Add the 'project' class
+            projectDiv.className = 'project';
+            
+            // Create HTML for technology tags
+            let tagsHTML = '';
+            // Loop through each technology
+            project.technologies.forEach(tech => {
+                // Add a tag for each technology
+                tagsHTML += `<span class="tag">${tech}</span>`;
+            });
+            
+            // Set the inner HTML of the project card
+            projectDiv.innerHTML = `
+                <h3>${project.title}</h3>
+                <p>${project.description}</p>
+                <div class="tech-tags">
+                    ${tagsHTML}
+                </div>
+            `;
+            
+            // Add click event to show alert with project details
+            projectDiv.addEventListener('click', () => {
+                // Show alert with project title
+                alert(`Project: ${project.title}\n\nTechnologies: ${project.technologies.join(', ')}`);
+            });
+            
+            // Add the project card to the grid
+            projectsGrid.appendChild(projectDiv);
+            
+            // Add animation delay based on index
+            projectDiv.style.opacity = '0'; // Start invisible
+            projectDiv.style.transform = 'translateY(20px)'; // Start below
+            
+            // Animate in after a delay
+            setTimeout(() => {
+                projectDiv.style.transition = 'opacity 0.5s, transform 0.5s';
+                projectDiv.style.opacity = '1'; // Fade in
+                projectDiv.style.transform = 'translateY(0)'; // Move to position
+            }, index * 100); // Stagger animation for each card
+        });
+
+        // ============================================
+        // CONTACT FORM HANDLING
+        // ============================================
+        
+        // Get the contact form element
+        const contactForm = document.getElementById('contactForm');
+        
+        // Get the success message element
+        const successMessage = document.getElementById('successMessage');
+        
+        // Add submit event listener to form
+        contactForm.addEventListener('submit', (e) => {
+            // Prevent default form submission (page reload)
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Log form data to console (in real app, would send to server)
+            console.log('Form submitted:');
+            console.log('Name:', name);
+            console.log('Email:', email);
+            console.log('Message:', message);
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Reset the form fields
+            contactForm.reset();
+            
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        });
+
+        // ============================================
+        // SMOOTH SCROLLING
+        // ============================================
+        
+        // Get all navigation links
+        const navLinks = document.querySelectorAll('.navbar a');
+        
+        // Add click event to each link
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Prevent default anchor behavior
+                e.preventDefault();
+                
+                // Get the target section ID from href
+                const targetId = link.getAttribute('href');
+                
+                // Get the target section element
+                const targetSection = document.querySelector(targetId);
+                
+                // Scroll to the section smoothly
+                targetSection.scrollIntoView({
+                    behavior: 'smooth', // Smooth scrolling
+                    block: 'start' // Align to top
+                });
+            });
+        });
+
+        // ============================================
+        // CONSOLE WELCOME MESSAGE
+        // ============================================
+        
+        // Log styled message to console
+        console.log('%c Welcome to my Portfolio! ', 'background: #4ec9b0; color: #1e1e1e; font-size: 20px; padding: 10px;');
+        console.log('%c Built with HTML, CSS, and JavaScript ', 'color: #569cd6; font-size: 14px;');
+        console.log(`Total projects: ${projects.length}`);
+    </script>
+</body>
+</html>
